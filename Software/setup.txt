@@ -1,0 +1,5 @@
+Install virtual environment
+py -3.10 -m venv .venv-scope
+.\.venv-scope\Scripts\python.exe -m pip install --upgrade pip
+.\.venv-scope\Scripts\python.exe -m pip install "numpy<2" "pyqtgraph==0.13.7" "PyQt5==5.15.11" pyserial
+.\.venv-scope\Scripts\python.exe scope.py

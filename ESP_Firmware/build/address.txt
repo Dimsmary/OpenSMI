@@ -1,0 +1,4 @@
+0x0 bootloader.bin
+0x8000 partitions.bin
+0x10000 firmware.bin
+ESP32-S3
