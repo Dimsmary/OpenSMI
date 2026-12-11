@@ -25,7 +25,7 @@
 
 # 电路框图
 
-![Analog_diagram](E:\GitHub\OpenSMI\IMG\Analog_diagram.png)
+![Analog_diagram](IMG/Analog_diagram.png)
 
 # 精度示例
 
