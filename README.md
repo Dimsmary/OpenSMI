@@ -1,5 +1,7 @@
 ![OpenSMI_logo](IMG/OpenSMI_logo.svg)
 
+[中文](README.md) | [ENGLISH](README_EN.md)
+
 - [1. 简介](#1-简介)
 - [2. OpenSMI成品展示](#2-opensmi成品展示)
 - [3. OpenSMI 仓库索引](#3-opensmi-仓库索引)
@@ -57,6 +59,8 @@
 - 本项目旨在用极低的成本实现纳米级位移测量，核心原理为自混合干涉（Self-Mixing Interferometry)。
 
 - 自混合干涉仪原理如图所示，其能够仅用单只激光二极管完成。以QL65D5SA为例（售价为4.8￥），其基础分辨率为激光半波长（λ=650nm时，分辨率为**325nm**），条纹倍增时分辨率为1/4波长（λ=650nm时，分辨率为**162.5nm**）。
+
+视频演示：https://www.bilibili.com/video/BV1oDCsz4EBx
 
 ![SMI_SCHEMATIC](IMG/SMI_SCHEMATIC.svg)
 
@@ -117,7 +121,14 @@
 
 请自行查询PlatformIO工程或ESP32-S3已编译好的固件如何进行烧录。
 
+以下是使用python-esptool进行烧录的代码示例：
 
+```shell
+# 安装esptool
+py -m pip install --upgrade esptool
+# 烧录
+py -m esptool --chip esp32s3 --port COM5 --baud 115200 write_flash 0x0 OpenSMI_ESP32S3.bin
+```
 
 # 9. 上位机环境配置及启动
 
@@ -188,7 +199,7 @@ $$
 
 ## 12.1. 获取有效的自混合信号
 
-1. 将激光照射到待测物体，使部分反射光返回激光器内部。避免直视激光及镜面反射光。
+1. 将激光照射到待测物体（建议使用玻璃珠反射贴纸或A4纸），使部分反射光返回激光器内部。避免直视激光及镜面反射光。
 2. 使待测物体产生周期性往复运动，打开 OpenSMI GUI，观察原始 ADC 波形。
 3. 微调激光器与目标之间的距离、角度及聚焦状态，直到出现清晰的干涉条纹。
 4. 调整 R4、R8，使信号幅度适中且无削顶；必要时调整 C10，减少高频振荡并保留条纹边缘。
